@@ -15,3 +15,7 @@ tmp/
 # Generated review copies; controlled PDFs remain in public/protocols/claiborne.
 output/pdf/
 scripts/__pycache__/
+
+# PDF.js support assets copied during the manifest build.
+public/pdfjs/cmaps/
+public/pdfjs/standard_fonts/

@@ -135,7 +135,8 @@ export default function OfflineAccess() {
       ) : (
         <>
           <dl className="mt-5 space-y-3 text-sm">
-            <div className="flex justify-between gap-4"><dt className="text-slate-400">Package Version</dt><dd className="text-right">{state.availableVersion ?? state.packageVersion ?? "Checking…"}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-slate-400">Available Package</dt><dd className="text-right">{state.availableVersion ?? "Latest version not checked"}</dd></div>
+            <div className="flex justify-between gap-4"><dt className="text-slate-400">Installed Package</dt><dd className="text-right">{state.activeVersion ?? "Not installed"}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-slate-400">Last Download</dt><dd className="text-right">{state.completedAt ? new Date(state.completedAt).toLocaleString() : "Never"}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-slate-400">Cached Files</dt><dd>{state.fileCount ?? 0}</dd></div>
             <div className="flex justify-between gap-4"><dt className="text-slate-400">Cached Size</dt><dd>{formatBytes(state.bytes ?? state.estimatedBytes)}</dd></div>
@@ -165,7 +166,7 @@ export default function OfflineAccess() {
                   {state.status === "update-available" ? "Update Offline Content" : state.status === "incomplete" || state.status === "verification-failed" ? "Restore Offline Content" : "Download for Offline Use"}
                 </button>
               )}
-              {ready && <p className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500/10 p-3 font-semibold text-emerald-300"><CheckCircle2 aria-hidden="true" className="h-5 w-5" />Ready for Offline Use</p>}
+              {ready && <p className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500/10 p-3 font-semibold text-emerald-300"><CheckCircle2 aria-hidden="true" className="h-5 w-5" />{state.status === "update-available" ? "Previous package verified; update available" : state.availableVersion ? "Ready for Offline Use" : "Installed package verified; latest version not checked"}</p>}
               <button type="button" onClick={() => void verify()} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-700 px-4 font-semibold text-slate-200 transition hover:border-sky-500 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"><ShieldCheck aria-hidden="true" className="mr-2 h-5 w-5" />Verify Offline Content</button>
               {(ready || state.status === "incomplete" || state.status === "verification-failed") && <button type="button" onClick={() => void remove()} className="inline-flex min-h-12 items-center justify-center rounded-xl border border-rose-500/30 px-4 font-semibold text-rose-300 transition hover:bg-rose-500/10 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"><Trash2 aria-hidden="true" className="mr-2 h-5 w-5" />Remove Offline Content</button>}
             </div>

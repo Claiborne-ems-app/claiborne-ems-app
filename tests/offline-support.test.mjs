@@ -18,6 +18,7 @@ const {
   cacheNames,
   normalizeResourceUrl,
   extractBuildResources,
+  extractChunkResources,
   completedVerification,
   staleCachesToDelete,
 } = require("../public/sw.js");
@@ -38,7 +39,7 @@ test("generates an offline route for every protocol destination", () => {
     ).length,
     protocolCount
   );
-  assert.equal(createOfflineVersion(appConfig), "2-34-0-october-2026");
+  assert.equal(createOfflineVersion(appConfig), "2-35-0-october-2026");
 });
 
 test("generated package includes all direct PDFs and Claiborne branding", async () => {
@@ -128,4 +129,8 @@ test("offline status persistence round trips valid state", () => {
   };
   assert.deepEqual(parseOfflineState(serializeOfflineState(state)), state);
   assert.equal(parseOfflineState("not-json").status, "not-downloaded");
+});
+
+test("discovers same-origin lazy PDF.js chunks without following arbitrary external URLs", () => {
+  assert.deepEqual(extractChunkResources('Promise.all(["static/chunks/17f8-rsucbl1g.js","/_next/static/chunks/second.js","https://example.invalid/static/chunks/evil.js"]).map(load)'), ['/_next/static/chunks/17f8-rsucbl1g.js','/_next/static/chunks/second.js']);
 });

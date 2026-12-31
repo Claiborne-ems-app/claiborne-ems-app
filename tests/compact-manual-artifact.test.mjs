@@ -6,6 +6,7 @@ import { structuredProtocols } from '../data/structured-protocols.ts';
 import { protocolCategories } from '../data/protocols.ts';
 import { medicationReferences, medicationReferenceSource } from '../data/medication-reference.ts';
 import { printManualPath } from '../lib/print-manual.ts';
+import { appConfig } from '../lib/app-config.ts';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const jsonHash = value => hash(JSON.stringify(value)+'\n');
 const readJson = async path => JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
@@ -13,6 +14,7 @@ const readJson = async path => JSON.parse(await readFile(new URL(path,import.met
 test('compact manual is visually verified and matches the exact current clinical and formulary sources',async()=>{
  const manifest=await readJson('../public/compact-manual.json');
  assert.equal(manifest.path,printManualPath);
+ assert.equal(manifest.clinicalSourceAppVersion,appConfig.clinicalSourceAppVersion);
  assert.equal(manifest.visualQa,'passed');
  assert.equal(manifest.sourceSha256.protocols,jsonHash(structuredProtocols));
  assert.equal(manifest.sourceSha256.catalog,jsonHash({categories:protocolCategories,medications:medicationReferences,medicationSource:medicationReferenceSource}));

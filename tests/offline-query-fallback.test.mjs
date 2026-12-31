@@ -17,7 +17,7 @@ test("Flight never receives cached HTML",async()=>{for(const v of [{url:page,hea
 test("subresource queries never normalize",async()=>{const {match,calls}=harness(new Map([[page,{}]]));assert.equal(await match(request(`${page}?q=other`,{mode:"cors"}),state),null);assert.deepEqual(calls,[`${page}?q=other`]);});
 test("no active version has no response",async()=>{const {match,calls}=harness();assert.equal(await match(request(page),{}),null);assert.deepEqual(calls,[]);});
 test("UP19 viewer redirects to UP18",()=>{const viewer=readFileSync(new URL("../app/protocols/[category]/[protocol]/viewer/page.tsx",import.meta.url),"utf8");assert.match(viewer,/categoryId === "up" && protocolId === "up-19"/);assert.match(viewer,/redirect\("\/protocols\/up\/up-18\/viewer"\)/);});
-function serviceWorkerHarness(){
+function serviceWorkerHarness(lazy=false){
  const stores=new Map(),handlers=new Map();let version="old",online=true,block=false,wake;
  const blocked=new Promise(r=>{wake=r;});
  const resources=[{url:"/medications",kind:"route"},{url:"/offline",kind:"route"},{url:"/up19.pdf",kind:"document"}];
@@ -26,9 +26,15 @@ function serviceWorkerHarness(){
  if(!online)throw new TypeError("offline");const url=new URL(typeof input==="string"?input:input.url,origin);
  if(url.pathname==="/offline-resources.json")return Response.json({version,resources,knownBytes:100});
  if(url.pathname==="/up19.pdf"){if(block){wake();await new Promise((resolve,reject)=>options.signal.addEventListener("abort",()=>reject(new DOMException("cancelled","AbortError")),{once:true}));}return new Response(version==="old"?"legacy algorithm":"RETIRED / MERGED INTO UP-18",{headers:{"Content-Type":"application/pdf"}});}
- return new Response("saved HTML",{headers:{"Content-Type":"text/html"}});
+ if(lazy&&url.pathname==="/_next/static/chunks/entry.js")return new Response('Promise.all(["static/chunks/pdfjs.js"].map(load))',{headers:{"Content-Type":"application/javascript"}});
+ if(lazy&&url.pathname==="/_next/static/chunks/pdfjs.js")return new Response("pdfjs chunk",{headers:{"Content-Type":"application/javascript"}});
+ return new Response(lazy?'<script src="/_next/static/chunks/entry.js"></script>':"saved HTML",{headers:{"Content-Type":"text/html"}});
  }};vm.runInNewContext(source,context);
  return{stores,blocked,setVersion:v=>{version=v;},setOnline:v=>{online=v;},blockDocument:v=>{block=v;},message:async(type)=>{let task;const messages=[];handlers.get("message")({data:{type},ports:[{postMessage:m=>messages.push(m)}],waitUntil:p=>{task=p;}});await task;return messages;},fetch:async(req)=>{let response;handlers.get("fetch")({request:{method:"GET",...req},respondWith:p=>{response=p;}});return response;}};
 }
 test("fetch event resolves offline query navigation but rejects RSC",async()=>{const w=serviceWorkerHarness();assert.equal((await w.message("DOWNLOAD_OFFLINE_CONTENT")).at(-1).type,"OFFLINE_COMPLETE");w.setOnline(false);assert.equal(await(await w.fetch(request(`${page}?protocol=up-04`))).text(),"saved HTML");await assert.rejects(w.fetch(request(`${page}?_rsc=abc`,{mode:"cors",headers:{RSC:"1"}})),/Offline resource unavailable/);});
 test("interrupted upgrade preserves old package; retry replaces retired PDF",async()=>{const w=serviceWorkerHarness();await w.message("DOWNLOAD_OFFLINE_CONTENT");w.setVersion("new");w.blockDocument(true);const pending=w.message("DOWNLOAD_OFFLINE_CONTENT");await w.blocked;await w.message("CANCEL_OFFLINE_DOWNLOAD");const failure=(await pending).at(-1);assert.equal(failure.type,"OFFLINE_ERROR");assert.equal(failure.state.activeVersion,"old");w.setOnline(false);assert.equal(await(await w.fetch(request(`${origin}/up19.pdf`))).text(),"legacy algorithm");w.setOnline(true);w.blockDocument(false);const success=(await w.message("DOWNLOAD_OFFLINE_CONTENT")).at(-1);assert.equal(success.type,"OFFLINE_COMPLETE");assert.equal(success.state.activeVersion,"new");w.setOnline(false);assert.equal(await(await w.fetch(request(`${origin}/up19.pdf`))).text(),"RETIRED / MERGED INTO UP-18");assert.equal([...w.stores.keys()].some(k=>k.endsWith("-old")),false);});
+
+test("offline readiness distinguishes installed package from reachable current version", async()=>{const w=serviceWorkerHarness();await w.message("DOWNLOAD_OFFLINE_CONTENT");w.setVersion("new");const online=(await w.message("GET_OFFLINE_STATUS")).at(-1).state;assert.equal(online.status,"update-available");assert.equal(online.activeVersion,"old");assert.equal(online.availableVersion,"new");w.setOnline(false);const offline=(await w.message("GET_OFFLINE_STATUS")).at(-1).state;assert.equal(offline.status,"ready");assert.equal(offline.activeVersion,"old");assert.equal(offline.availableVersion,null);});
+
+test("offline install captures lazy PDF reader chunks before the viewer is opened",async()=>{const w=serviceWorkerHarness(true);const complete=(await w.message("DOWNLOAD_OFFLINE_CONTENT")).at(-1);assert.equal(complete.type,"OFFLINE_COMPLETE");assert.ok(complete.state.resources.some(r=>r.url==="/_next/static/chunks/pdfjs.js"));w.setOnline(false);assert.equal(await(await w.fetch(request(origin+"/_next/static/chunks/pdfjs.js",{mode:"cors"}))).text(),"pdfjs chunk");});

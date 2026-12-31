@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   Baby,
   BookOpen,
+  FileText,
   HeartHandshake,
   HeartPulse,
   ShieldAlert,
@@ -20,18 +21,8 @@ import VersionFooter from "../components/home/VersionFooter";
 import BottomNav from "../components/navigation/BottomNav";
 import OfflineStatusIndicator from "../components/offline/OfflineStatusIndicator";
 import { CovenantHealthEmsLogo } from "../components/branding/CovenantHealthEmsLogo";
+import { getFullManualHref } from "../lib/print-manual";
 import { protocolCategories } from "../data/protocols";
-
-const categoryTileTones = [
-  {
-    surface: "border-[#68b5e4] bg-[#0e71b8]",
-    accent: "bg-[#075b9a] text-white ring-white/25",
-  },
-  {
-    surface: "border-[#ed7b9f] bg-[#c4174d]",
-    accent: "bg-[#98113b] text-white ring-white/25",
-  },
-] as const;
 
 const categoryPresentation: Record<string, { icon: LucideIcon; accent: string; subtitle: string }> = {
   ac: {
@@ -87,19 +78,19 @@ export default function Home() {
       <div className="mx-auto max-w-md px-5">
         <AppHeader />
 
-        <section className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-gradient-to-br from-slate-800/95 via-slate-900/95 to-slate-950 p-4 shadow-2xl shadow-black/20">
+        <section className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-slate-800/95 via-slate-900/95 to-slate-950 p-5 shadow-2xl shadow-black/20">
           <CovenantHealthEmsLogo
             priority
-            className="w-full max-w-[10.5rem] border border-white/10 p-1.5 shadow-lg shadow-black/20"
+            className="w-full max-w-[15rem] border border-white/10 p-1.5 shadow-lg shadow-black/20"
           />
-          <div className="mt-3 flex items-end justify-between gap-4">
+          <div className="mt-5 flex items-end justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-sky-300">Field reference</p>
-              <h1 className="mt-1 text-[1.45rem] font-bold leading-7 tracking-[-0.025em]">
+              <h1 className="mt-1 text-[1.75rem] font-bold leading-8 tracking-[-0.025em]">
                 Claiborne County EMS Protocols
               </h1>
             </div>
-            <div aria-hidden="true" className="mb-1 h-9 w-1 shrink-0 rounded-full bg-rose-700" />
+            <div aria-hidden="true" className="mb-1 h-12 w-1 shrink-0 rounded-full bg-rose-700" />
           </div>
           <OfflineStatusIndicator />
         </section>
@@ -113,15 +104,17 @@ export default function Home() {
         <SectionTitle title="Favorites" />
         <FavoritesList />
 
+        <SectionTitle title="Recently Viewed" />
+        <RecentlyViewedList />
+
         <SectionTitle title="Protocol Categories" />
         <div className="grid grid-cols-2 gap-3">
-          {protocolCategories.map((category, index) => {
+          {protocolCategories.map((category) => {
             const presentation = categoryPresentation[category.id] ?? {
               icon: BookOpen,
               accent: "bg-sky-500/12 text-sky-300 ring-sky-400/20",
               subtitle: `${category.protocols.length} protocols`,
             };
-            const tone = categoryTileTones[(Math.floor(index / 2) + (index % 2)) % categoryTileTones.length];
 
             return (
               <CategoryCard
@@ -130,15 +123,12 @@ export default function Home() {
                 title={category.title}
                 subtitle={presentation.subtitle}
                 icon={presentation.icon}
-                accent={tone.accent}
-                surface={tone.surface}
+                accent={presentation.accent}
               />
             );
           })}
+          <CategoryCard href={getFullManualHref(1, "/")} title="Protocol Manual" subtitle="Full PDF reference" icon={FileText} accent="bg-blue-500/12 text-blue-300 ring-blue-400/20" />
         </div>
-
-        <SectionTitle title="Recently Viewed" />
-        <RecentlyViewedList />
 
         <VersionFooter />
       </div>

@@ -30,13 +30,23 @@ function extractBuildResources(html, origin = self.location?.origin ?? "https://
   const pattern = /(?:src|href)=["']([^"']+)["']/g;
   for (const match of html.matchAll(pattern)) {
     try {
-      const url = new URL(match[1], origin);
+      const url = new URL(match[1].replace(/&amp;/g, "&").replace(/&#38;/g, "&"), origin);
       if (url.origin === origin && url.pathname.startsWith("/_next/")) {
         resources.add(`${url.pathname}${url.search}`);
       }
     } catch {
       // Ignore malformed markup URLs.
     }
+  }
+  return [...resources];
+}
+
+// Next.js references lazy Turbopack chunks from JavaScript rather than route HTML.
+// Cache only same-origin static chunk filenames; never follow arbitrary URLs.
+function extractChunkResources(source) {
+  const resources = new Set();
+  for (const match of source.matchAll(/["'](?:\/_next\/)?static\/chunks\/([A-Za-z0-9_~.-]+\.js)["']/g)) {
+    resources.add(`/_next/static/chunks/${match[1]}`);
   }
   return [...resources];
 }
@@ -141,7 +151,7 @@ async function getStatus() {
     if (manifest && manifest.version !== state.activeVersion) {
       return { ...state, status: "update-available", availableVersion: manifest.version };
     }
-    return { ...state, status: "ready", availableVersion: manifest?.version ?? state.activeVersion };
+    return { ...state, status: "ready", availableVersion: manifest?.version ?? null };
   }
 
   return {
@@ -231,6 +241,12 @@ async function downloadPackage(port) {
         if (!discovered.has(url)) discovered.set(url, { url, kind: "static", bytes: null });
       }
     }
+    if (resource.kind === "static" && /^\/_next\/static\/chunks\/[^?]+\.js(?:\?|$)/.test(resource.url)) {
+      const source = await response.clone().text();
+      for (const url of extractChunkResources(source)) {
+        if (!discovered.has(url)) discovered.set(url, { url, kind: "static", bytes: null });
+      }
+    }
     completed += 1;
     post(port, {
       type: "OFFLINE_PROGRESS",
@@ -246,11 +262,15 @@ async function downloadPackage(port) {
   try {
     post(port, { type: "OFFLINE_PROGRESS", phase: "preparing", current: 0, total, percent: 0, downloadedBytes: 0 });
     await runPool(baseResources, cacheOne);
-    const buildResources = [...discovered.values()].filter(
-      (resource) => !baseResources.some((base) => base.url === resource.url)
-    );
-    total += buildResources.length;
-    await runPool(buildResources, cacheOne);
+    const cachedUrls = new Set(baseResources.map(resource => resource.url));
+    const buildResources = [];
+    while (true) {
+      const batch = [...discovered.values()].filter(resource => !cachedUrls.has(resource.url));
+      if (!batch.length) break;
+      for (const resource of batch) { cachedUrls.add(resource.url); buildResources.push(resource); }
+      total += batch.length;
+      await runPool(batch, cacheOne);
+    }
     const resources = [...baseResources, ...buildResources];
 
     post(port, { type: "OFFLINE_PROGRESS", phase: "verifying", current: completed, total, percent: 100, downloadedBytes });
@@ -261,6 +281,7 @@ async function downloadPackage(port) {
       status: "ready",
       activeVersion: manifest.version,
       packageVersion: manifest.version,
+      availableVersion: manifest.version,
       completedAt: new Date().toISOString(),
       fileCount: resources.length,
       bytes: downloadedBytes || manifest.knownBytes,
@@ -396,6 +417,7 @@ if (typeof module !== "undefined") {
     cacheNames,
     normalizeResourceUrl,
     extractBuildResources,
+    extractChunkResources,
     completedVerification,
     staleCachesToDelete,
     activeCacheMatch,

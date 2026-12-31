@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { printManualPath } from "../../lib/print-manual";
+import { printManualPath, getFullManualHref } from "../../lib/print-manual";
 import {
   AlertTriangle,
   Baby,
@@ -107,10 +107,11 @@ export default function ProtocolsPage() {
           <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-sky-300" />
         </Link>
 
-        <a href={printManualPath} className="mb-5 block rounded-2xl border border-sky-400/30 p-4">
-          <strong>Printable vehicle manual (PDF)</strong>
-          <p className="mt-1 text-sm text-slate-300">All protocol sections, flow diagrams and medication reference. Save the offline package before field use.</p>
-        </a>
+        <Link href={getFullManualHref()} className="mb-2 block rounded-2xl border border-sky-400/30 p-4">
+          <strong>Full Protocol Manual</strong>
+          <p className="mt-1 text-sm text-slate-300">Browse the original 237-page vehicle manual inside the app.</p>
+        </Link>
+        <a href={printManualPath} download className="mb-5 block px-2 text-sm font-semibold text-sky-300">Download printable vehicle manual (PDF)</a>
 
         <section aria-label="Protocol categories" className="space-y-3">
           {protocolCategories.map((category) => {

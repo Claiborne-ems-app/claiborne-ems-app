@@ -1,6 +1,6 @@
 import { appConfig } from "../lib/app-config.ts";
 import { printManualPath } from "../lib/print-manual.ts";
-import { copyFile, readFile, stat, writeFile } from "node:fs/promises";
+import { copyFile, cp, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -52,6 +52,7 @@ export function createOfflineRoutes(categories) {
   const routes = [
     "/",
     "/protocols",
+    "/protocols/manual",
     "/medications",
     "/scene-timer",
     "/tools",
@@ -108,6 +109,13 @@ export async function generateOfflineManifest() {
     path.join(projectRoot, "node_modules/pdfjs-dist/legacy/build/pdf.worker.min.mjs"),
     path.join(publicRoot, "pdfjs/pdf.worker.min.mjs")
   );
+  const pdfSupportResources = [];
+  for (const directory of ["cmaps", "standard_fonts"]) {
+    const sourceDirectory = path.join(projectRoot, "node_modules/pdfjs-dist", directory);
+    const publicDirectory = path.join(publicRoot, "pdfjs", directory);
+    await cp(sourceDirectory, publicDirectory, { recursive: true });
+    for (const file of await readdir(publicDirectory)) pdfSupportResources.push(`/pdfjs/${directory}/${file}`);
+  }
   const catalog = await readProtocolCatalog();
   const protocolCategories = createProtocolCategories(catalog);
   const offlineData = {
@@ -123,6 +131,7 @@ export async function generateOfflineManifest() {
   const publicResources = [
     ...catalog.map((protocol) => protocol.pdfPath),
     ...staticResources,
+    ...pdfSupportResources,
   ];
   const resources = [
     ...routes.map((url) => ({ url, kind: "route", bytes: null })),
