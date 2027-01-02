@@ -1,5 +1,5 @@
 import { appConfig } from "../lib/app-config.ts";
-import { printManualPath } from "../lib/print-manual.ts";
+import { printManualPath, compactManualPath } from "../lib/print-manual.ts";
 import { copyFile, cp, readdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,6 +76,7 @@ export function createOfflineRoutes(categories) {
 
 const staticResources = [
   printManualPath,
+  compactManualPath,
   "/offline-data.json",
   "/manifest.webmanifest",
   "/icon.png",
