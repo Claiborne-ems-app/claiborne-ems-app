@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
@@ -6,11 +7,17 @@ import { getFullManualHref, getManualProtocolPage, parseFullManualHash, printMan
 import { protocolCategories } from '../data/protocols.ts';
 import { createOfflineRoutes } from '../scripts/generate-offline-manifest.mjs';
 
-test('every existing protocol maps to its exact bookmark, and the manual bytes are unchanged', async () => {
- const task = getDocument({data: new Uint8Array(await readFile(new URL('../public'+printManualPath, import.meta.url)))});
+test('every existing protocol maps to its exact official flowchart bookmark', async () => {
+ const bytes=await readFile(new URL('../public'+printManualPath, import.meta.url));
+ const manifest=JSON.parse(await readFile(new URL('../data/official-flowchart-manual.json', import.meta.url),'utf8'));
+ assert.equal(manifest.path,printManualPath);
+ assert.equal(bytes.length,manifest.bytes);
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.sha256);
+ const task = getDocument({data: new Uint8Array(bytes)});
  try {
   const doc=await task.promise;
   assert.equal(doc.numPages,printManualPageCount);
+  assert.equal(doc.numPages,356);
   const index=new Map();
   async function walk(items) {
    for(const item of items ?? []) {
@@ -18,7 +25,7 @@ test('every existing protocol maps to its exact bookmark, and the manual bytes a
     if (match && item.dest) {
      const destination=typeof item.dest==='string'?await doc.getDestination(item.dest):item.dest;
      const page=typeof destination[0]==='number'?destination[0]:await doc.getPageIndex(destination[0]);
-     index.set(match[1].toLowerCase(),page+1);
+     if (page + 1 < 120 && !index.has(match[1].toLowerCase())) index.set(match[1].toLowerCase(),page+1);
     }
     await walk(item.items);
    }
@@ -27,6 +34,15 @@ test('every existing protocol maps to its exact bookmark, and the manual bytes a
   for(const category of protocolCategories) for(const protocol of category.protocols) {
     assert.ok(index.has(protocol.id),protocol.id);
     assert.equal(getManualProtocolPage(protocol.id),index.get(protocol.id),protocol.id);
+    const page=await doc.getPage(index.get(protocol.id));
+    const links=await page.getAnnotations();
+    const targets=[];
+    for (const link of links.filter(l=>l.subtype==='Link'&&l.dest)) {
+      const dest=typeof link.dest==='string'?await doc.getDestination(link.dest):link.dest;
+      if (dest?.[0]!=null) targets.push((typeof dest[0]==='number'?dest[0]:await doc.getPageIndex(dest[0]))+1);
+    }
+    assert.ok(targets.includes(2),protocol.id+' has contents link');
+    assert.ok(targets.some(page=>page>=120),protocol.id+' has original reference link');
   }
  } finally {await task.destroy();}
 });
