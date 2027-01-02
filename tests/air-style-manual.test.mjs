@@ -18,6 +18,10 @@ test('every existing protocol maps to its exact official flowchart bookmark', as
   const doc=await task.promise;
   assert.equal(doc.numPages,printManualPageCount);
   assert.equal(doc.numPages,356);
+  const cover=await doc.getPage(1);
+  const coverText=(await cover.getTextContent()).items.map(item=>item.str??"").join(" ");
+  assert.match(coverText,/Claiborne County EMS.*Clinical Protocols.*Version 1\.0.*January 1, 2027/);
+  assert.equal((await cover.getAnnotations()).filter(link=>link.subtype==="Link").length,0);
   const index=new Map();
   async function walk(items) {
    for(const item of items ?? []) {
