@@ -1471,7 +1471,7 @@
     {
       "url": "/protocols/claiborne/claiborne-ems-clinical-flowcharts-2026-11.pdf",
       "kind": "document",
-      "bytes": 1701089
+      "bytes": 1719598
     },
     {
       "url": "/protocols/claiborne/claiborne-ems-compact-vehicle-manual.pdf",
@@ -2490,6 +2490,6 @@
     }
   ],
   "resourceCount": 497,
-  "knownBytes": 12910887,
-  "estimatedBytes": 26149159
+  "knownBytes": 12929396,
+  "estimatedBytes": 26167668
 }
