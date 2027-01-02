@@ -111,7 +111,7 @@ export default function ProtocolsPage() {
           <strong>Full Protocol Manual</strong>
           <p className="mt-1 text-sm text-slate-300">Browse the original 237-page vehicle manual inside the app.</p>
         </Link>
-        <a href={printManualPath} download className="mb-5 block px-2 text-sm font-semibold text-sky-300">Download printable vehicle manual (PDF)</a>
+        <a href={printManualPath} download className="mb-5 block px-2 text-sm font-semibold text-sky-300">Download clinical protocol flowcharts (PDF)</a>
 
         <section aria-label="Protocol categories" className="space-y-3">
           {protocolCategories.map((category) => {
