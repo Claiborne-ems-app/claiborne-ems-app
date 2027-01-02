@@ -17,7 +17,7 @@ test('all 91 native entries have current canonical PDF hashes and catalog pagina
   assert.equal(canonicalAllIds.length, 91);
   assert.deepEqual(manifest.protocols.map(r => r.id), canonicalAllIds);
   assert.ok(canonicalAllIds.every(id => !/^s[co]-/.test(id)));
-  assert.equal(manifest.appVersion, appConfig.appVersion);
+  assert.equal(manifest.appVersion, appConfig.clinicalSourceAppVersion);
   for (const { protocol, canonicalSha256 } of items) {
     const record = manifest.protocols.find(r => r.id === protocol.id);
     assert.equal(record.canonicalSha256, canonicalSha256, `${protocol.id}: regenerate PDF after source change`);
@@ -42,7 +42,7 @@ test('all 91 native entries have current canonical PDF hashes and catalog pagina
 
 test('shared canonical families point to exactly the same files', () => {
   for (const family of [universal, trauma]) {
-    assert.equal(family.appVersion, appConfig.appVersion);
+    assert.equal(family.appVersion, appConfig.clinicalSourceAppVersion);
     for (const record of family.protocols) assert.deepEqual(record, manifest.protocols.find(r => r.id === record.id));
   }
   assert.equal(manifest.combined.pages, manifest.protocols.reduce((sum, r) => sum + r.pages, 0));
@@ -61,7 +61,7 @@ test('historical PDF commands contain no duplicate authored clinical prose', asy
 test('every shipped PDF has a completed fresh visual-review snapshot', async () => {
   const visual = await json('../reports/all-pdf-visual-review.json');
   assert.equal(visual.status, 'passed');
-  assert.equal(visual.appVersion, appConfig.appVersion);
+  assert.equal(visual.appVersion, appConfig.clinicalSourceAppVersion);
   assert.equal(visual.protocolCount, manifest.protocols.length);
   assert.equal(visual.pageCount, manifest.protocols.reduce((sum, r) => sum + r.pages, 0));
   assert.equal(visual.manifestSha256, createHash('sha256').update(await readFile(new URL('../public/canonical-all-pdfs.json', import.meta.url))).digest('hex'));

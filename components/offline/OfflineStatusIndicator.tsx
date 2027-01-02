@@ -20,7 +20,7 @@ export default function OfflineStatusIndicator() {
   return (
     <div className={`mx-auto mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium ${presentation.color}`}>
       <Icon aria-hidden="true" className="h-3.5 w-3.5" />
-      {offlineStatusLabel(state.status)}
+      {state.status === "ready" && !state.availableVersion ? "Installed package verified (latest not checked)" : offlineStatusLabel(state.status)}
     </div>
   );
 }

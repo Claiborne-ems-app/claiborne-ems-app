@@ -5,7 +5,7 @@ import PdfViewingModeSelector from "../../components/settings/PdfViewingModeSele
 import PwaInstallInstructions from "../../components/settings/PwaInstallInstructions";
 import { appConfig } from "../../lib/app-config";
 import OfflineAccess from "../../components/settings/OfflineAccess";
-import { protocolCategories } from "../../data/protocols";
+import { getFullManualHref } from "../../lib/print-manual";
 import { CovenantHealthEmsLogo } from "../../components/branding/CovenantHealthEmsLogo";
 
 export default function SettingsPage() {
@@ -31,7 +31,7 @@ export default function SettingsPage() {
               <div className="flex justify-between gap-4"><dt className="text-slate-400">App Version</dt><dd>{appConfig.appVersion}</dd></div>
             </dl>
             <p className="mt-5 text-sm leading-6 text-slate-400">{appConfig.betaNotice}</p>
-            <Link href={protocolCategories[0]?.protocols[0]?.pdfPath ?? "/protocols"} target="_blank" className="mt-5 inline-block text-sm font-semibold text-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">Open a protocol PDF</Link>
+            <Link href={getFullManualHref(1, "/settings")} className="mt-5 inline-block text-sm font-semibold text-sky-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400">Open full protocol manual</Link>
           </section>
           <PwaInstallInstructions />
         </div>

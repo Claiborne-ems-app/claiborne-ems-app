@@ -7,7 +7,7 @@ export default function OfflineNavigationFallback() {
     const handleClick = (event: MouseEvent) => {
       if (navigator.onLine || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = (event.target as Element | null)?.closest("a");
-      if (!anchor || anchor.target === "_blank" || anchor.origin !== window.location.origin) return;
+      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download") || anchor.origin !== window.location.origin) return;
       event.preventDefault();
       window.location.assign(anchor.href);
     };

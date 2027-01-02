@@ -1,6 +1,6 @@
 {
-  "version": "2-34-0-october-2026",
-  "appVersion": "2.34.0",
+  "version": "2-36-0-october-2026",
+  "appVersion": "2.36.0",
   "protocolVersion": "October 2026",
   "resources": [
     {
@@ -10,6 +10,11 @@
     },
     {
       "url": "/protocols",
+      "kind": "route",
+      "bytes": null
+    },
+    {
+      "url": "/protocols/manual",
       "kind": "route",
       "bytes": null
     },
@@ -1464,6 +1469,11 @@
       "bytes": 57591
     },
     {
+      "url": "/protocols/claiborne/claiborne-ems-clinical-flowcharts-2026-11.pdf",
+      "kind": "document",
+      "bytes": 1719598
+    },
+    {
       "url": "/protocols/claiborne/claiborne-ems-compact-vehicle-manual.pdf",
       "kind": "document",
       "bytes": 1109763
@@ -1552,9 +1562,934 @@
       "url": "/pdfjs/wasm/quickjs-eval.wasm",
       "kind": "static",
       "bytes": 469105
+    },
+    {
+      "url": "/pdfjs/cmaps/78-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 2404
+    },
+    {
+      "url": "/pdfjs/cmaps/78-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 173
+    },
+    {
+      "url": "/pdfjs/cmaps/78-H.bcmap",
+      "kind": "static",
+      "bytes": 2379
+    },
+    {
+      "url": "/pdfjs/cmaps/78-RKSJ-H.bcmap",
+      "kind": "static",
+      "bytes": 2398
+    },
+    {
+      "url": "/pdfjs/cmaps/78-RKSJ-V.bcmap",
+      "kind": "static",
+      "bytes": 173
+    },
+    {
+      "url": "/pdfjs/cmaps/78-V.bcmap",
+      "kind": "static",
+      "bytes": 169
+    },
+    {
+      "url": "/pdfjs/cmaps/78ms-RKSJ-H.bcmap",
+      "kind": "static",
+      "bytes": 2651
+    },
+    {
+      "url": "/pdfjs/cmaps/78ms-RKSJ-V.bcmap",
+      "kind": "static",
+      "bytes": 290
+    },
+    {
+      "url": "/pdfjs/cmaps/83pv-RKSJ-H.bcmap",
+      "kind": "static",
+      "bytes": 905
+    },
+    {
+      "url": "/pdfjs/cmaps/90ms-RKSJ-H.bcmap",
+      "kind": "static",
+      "bytes": 721
+    },
+    {
+      "url": "/pdfjs/cmaps/90ms-RKSJ-V.bcmap",
+      "kind": "static",
+      "bytes": 290
+    },
+    {
+      "url": "/pdfjs/cmaps/90msp-RKSJ-H.bcmap",
+      "kind": "static",
+      "bytes": 715
+    },
+    {
+      "url": "/pdfjs/cmaps/90msp-RKSJ-V.bcmap",
+      "kind": "static",
+      "bytes": 291
+    },
+    {
+      "url": "/pdfjs/cmaps/90pv-RKSJ-H.bcmap",
+      "kind": "static",
+      "bytes": 982
+    },
+    {
+      "url": "/pdfjs/cmaps/90pv-RKSJ-V.bcmap",
+      "kind": "static",
+      "bytes": 260
+    },
+    {
+      "url": "/pdfjs/cmaps/Add-H.bcmap",
+      "kind": "static",
+      "bytes": 2419
+    },
+    {
+      "url": "/pdfjs/cmaps/Add-RKSJ-H.bcmap",
+      "kind": "static",
+      "bytes": 2413
+    },
+    {
+      "url": "/pdfjs/cmaps/Add-RKSJ-V.bcmap",
+      "kind": "static",
+      "bytes": 287
+    },
+    {
+      "url": "/pdfjs/cmaps/Add-V.bcmap",
+      "kind": "static",
+      "bytes": 282
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-CNS1-0.bcmap",
+      "kind": "static",
+      "bytes": 317
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-CNS1-1.bcmap",
+      "kind": "static",
+      "bytes": 371
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-CNS1-2.bcmap",
+      "kind": "static",
+      "bytes": 376
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-CNS1-3.bcmap",
+      "kind": "static",
+      "bytes": 401
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-CNS1-4.bcmap",
+      "kind": "static",
+      "bytes": 405
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-CNS1-5.bcmap",
+      "kind": "static",
+      "bytes": 406
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-CNS1-6.bcmap",
+      "kind": "static",
+      "bytes": 406
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-CNS1-UCS2.bcmap",
+      "kind": "static",
+      "bytes": 41193
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-GB1-0.bcmap",
+      "kind": "static",
+      "bytes": 217
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-GB1-1.bcmap",
+      "kind": "static",
+      "bytes": 250
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-GB1-2.bcmap",
+      "kind": "static",
+      "bytes": 465
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-GB1-3.bcmap",
+      "kind": "static",
+      "bytes": 470
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-GB1-4.bcmap",
+      "kind": "static",
+      "bytes": 601
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-GB1-5.bcmap",
+      "kind": "static",
+      "bytes": 625
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-GB1-UCS2.bcmap",
+      "kind": "static",
+      "bytes": 33974
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Japan1-0.bcmap",
+      "kind": "static",
+      "bytes": 225
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Japan1-1.bcmap",
+      "kind": "static",
+      "bytes": 226
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Japan1-2.bcmap",
+      "kind": "static",
+      "bytes": 233
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Japan1-3.bcmap",
+      "kind": "static",
+      "bytes": 242
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Japan1-4.bcmap",
+      "kind": "static",
+      "bytes": 337
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Japan1-5.bcmap",
+      "kind": "static",
+      "bytes": 430
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Japan1-6.bcmap",
+      "kind": "static",
+      "bytes": 485
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Japan1-UCS2.bcmap",
+      "kind": "static",
+      "bytes": 40951
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Korea1-0.bcmap",
+      "kind": "static",
+      "bytes": 241
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Korea1-1.bcmap",
+      "kind": "static",
+      "bytes": 386
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Korea1-2.bcmap",
+      "kind": "static",
+      "bytes": 391
+    },
+    {
+      "url": "/pdfjs/cmaps/Adobe-Korea1-UCS2.bcmap",
+      "kind": "static",
+      "bytes": 23293
+    },
+    {
+      "url": "/pdfjs/cmaps/B5-H.bcmap",
+      "kind": "static",
+      "bytes": 1086
+    },
+    {
+      "url": "/pdfjs/cmaps/B5-V.bcmap",
+      "kind": "static",
+      "bytes": 142
+    },
+    {
+      "url": "/pdfjs/cmaps/B5pc-H.bcmap",
+      "kind": "static",
+      "bytes": 1099
+    },
+    {
+      "url": "/pdfjs/cmaps/B5pc-V.bcmap",
+      "kind": "static",
+      "bytes": 144
+    },
+    {
+      "url": "/pdfjs/cmaps/CNS-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 1780
+    },
+    {
+      "url": "/pdfjs/cmaps/CNS-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 1920
+    },
+    {
+      "url": "/pdfjs/cmaps/CNS1-H.bcmap",
+      "kind": "static",
+      "bytes": 706
+    },
+    {
+      "url": "/pdfjs/cmaps/CNS1-V.bcmap",
+      "kind": "static",
+      "bytes": 143
+    },
+    {
+      "url": "/pdfjs/cmaps/CNS2-H.bcmap",
+      "kind": "static",
+      "bytes": 504
+    },
+    {
+      "url": "/pdfjs/cmaps/CNS2-V.bcmap",
+      "kind": "static",
+      "bytes": 93
+    },
+    {
+      "url": "/pdfjs/cmaps/ETHK-B5-H.bcmap",
+      "kind": "static",
+      "bytes": 4426
+    },
+    {
+      "url": "/pdfjs/cmaps/ETHK-B5-V.bcmap",
+      "kind": "static",
+      "bytes": 158
+    },
+    {
+      "url": "/pdfjs/cmaps/ETen-B5-H.bcmap",
+      "kind": "static",
+      "bytes": 1125
+    },
+    {
+      "url": "/pdfjs/cmaps/ETen-B5-V.bcmap",
+      "kind": "static",
+      "bytes": 158
+    },
+    {
+      "url": "/pdfjs/cmaps/ETenms-B5-H.bcmap",
+      "kind": "static",
+      "bytes": 101
+    },
+    {
+      "url": "/pdfjs/cmaps/ETenms-B5-V.bcmap",
+      "kind": "static",
+      "bytes": 172
+    },
+    {
+      "url": "/pdfjs/cmaps/EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 578
+    },
+    {
+      "url": "/pdfjs/cmaps/EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 170
+    },
+    {
+      "url": "/pdfjs/cmaps/Ext-H.bcmap",
+      "kind": "static",
+      "bytes": 2536
+    },
+    {
+      "url": "/pdfjs/cmaps/Ext-RKSJ-H.bcmap",
+      "kind": "static",
+      "bytes": 2542
+    },
+    {
+      "url": "/pdfjs/cmaps/Ext-RKSJ-V.bcmap",
+      "kind": "static",
+      "bytes": 218
+    },
+    {
+      "url": "/pdfjs/cmaps/Ext-V.bcmap",
+      "kind": "static",
+      "bytes": 215
+    },
+    {
+      "url": "/pdfjs/cmaps/GB-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 549
+    },
+    {
+      "url": "/pdfjs/cmaps/GB-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 179
+    },
+    {
+      "url": "/pdfjs/cmaps/GB-H.bcmap",
+      "kind": "static",
+      "bytes": 528
+    },
+    {
+      "url": "/pdfjs/cmaps/GB-V.bcmap",
+      "kind": "static",
+      "bytes": 175
+    },
+    {
+      "url": "/pdfjs/cmaps/GBK-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 14692
+    },
+    {
+      "url": "/pdfjs/cmaps/GBK-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 180
+    },
+    {
+      "url": "/pdfjs/cmaps/GBK2K-H.bcmap",
+      "kind": "static",
+      "bytes": 19662
+    },
+    {
+      "url": "/pdfjs/cmaps/GBK2K-V.bcmap",
+      "kind": "static",
+      "bytes": 219
+    },
+    {
+      "url": "/pdfjs/cmaps/GBKp-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 14686
+    },
+    {
+      "url": "/pdfjs/cmaps/GBKp-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 181
+    },
+    {
+      "url": "/pdfjs/cmaps/GBT-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 7290
+    },
+    {
+      "url": "/pdfjs/cmaps/GBT-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 180
+    },
+    {
+      "url": "/pdfjs/cmaps/GBT-H.bcmap",
+      "kind": "static",
+      "bytes": 7269
+    },
+    {
+      "url": "/pdfjs/cmaps/GBT-V.bcmap",
+      "kind": "static",
+      "bytes": 176
+    },
+    {
+      "url": "/pdfjs/cmaps/GBTpc-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 7298
+    },
+    {
+      "url": "/pdfjs/cmaps/GBTpc-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 182
+    },
+    {
+      "url": "/pdfjs/cmaps/GBpc-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 557
+    },
+    {
+      "url": "/pdfjs/cmaps/GBpc-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 181
+    },
+    {
+      "url": "/pdfjs/cmaps/H.bcmap",
+      "kind": "static",
+      "bytes": 553
+    },
+    {
+      "url": "/pdfjs/cmaps/HKdla-B5-H.bcmap",
+      "kind": "static",
+      "bytes": 2654
+    },
+    {
+      "url": "/pdfjs/cmaps/HKdla-B5-V.bcmap",
+      "kind": "static",
+      "bytes": 148
+    },
+    {
+      "url": "/pdfjs/cmaps/HKdlb-B5-H.bcmap",
+      "kind": "static",
+      "bytes": 2414
+    },
+    {
+      "url": "/pdfjs/cmaps/HKdlb-B5-V.bcmap",
+      "kind": "static",
+      "bytes": 148
+    },
+    {
+      "url": "/pdfjs/cmaps/HKgccs-B5-H.bcmap",
+      "kind": "static",
+      "bytes": 2292
+    },
+    {
+      "url": "/pdfjs/cmaps/HKgccs-B5-V.bcmap",
+      "kind": "static",
+      "bytes": 149
+    },
+    {
+      "url": "/pdfjs/cmaps/HKm314-B5-H.bcmap",
+      "kind": "static",
+      "bytes": 1772
+    },
+    {
+      "url": "/pdfjs/cmaps/HKm314-B5-V.bcmap",
+      "kind": "static",
+      "bytes": 149
+    },
+    {
+      "url": "/pdfjs/cmaps/HKm471-B5-H.bcmap",
+      "kind": "static",
+      "bytes": 2171
+    },
+    {
+      "url": "/pdfjs/cmaps/HKm471-B5-V.bcmap",
+      "kind": "static",
+      "bytes": 149
+    },
+    {
+      "url": "/pdfjs/cmaps/HKscs-B5-H.bcmap",
+      "kind": "static",
+      "bytes": 4437
+    },
+    {
+      "url": "/pdfjs/cmaps/HKscs-B5-V.bcmap",
+      "kind": "static",
+      "bytes": 159
+    },
+    {
+      "url": "/pdfjs/cmaps/Hankaku.bcmap",
+      "kind": "static",
+      "bytes": 132
+    },
+    {
+      "url": "/pdfjs/cmaps/Hiragana.bcmap",
+      "kind": "static",
+      "bytes": 124
+    },
+    {
+      "url": "/pdfjs/cmaps/KSC-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 1848
+    },
+    {
+      "url": "/pdfjs/cmaps/KSC-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 164
+    },
+    {
+      "url": "/pdfjs/cmaps/KSC-H.bcmap",
+      "kind": "static",
+      "bytes": 1831
+    },
+    {
+      "url": "/pdfjs/cmaps/KSC-Johab-H.bcmap",
+      "kind": "static",
+      "bytes": 16791
+    },
+    {
+      "url": "/pdfjs/cmaps/KSC-Johab-V.bcmap",
+      "kind": "static",
+      "bytes": 166
+    },
+    {
+      "url": "/pdfjs/cmaps/KSC-V.bcmap",
+      "kind": "static",
+      "bytes": 160
+    },
+    {
+      "url": "/pdfjs/cmaps/KSCms-UHC-H.bcmap",
+      "kind": "static",
+      "bytes": 2787
+    },
+    {
+      "url": "/pdfjs/cmaps/KSCms-UHC-HW-H.bcmap",
+      "kind": "static",
+      "bytes": 2789
+    },
+    {
+      "url": "/pdfjs/cmaps/KSCms-UHC-HW-V.bcmap",
+      "kind": "static",
+      "bytes": 169
+    },
+    {
+      "url": "/pdfjs/cmaps/KSCms-UHC-V.bcmap",
+      "kind": "static",
+      "bytes": 166
+    },
+    {
+      "url": "/pdfjs/cmaps/KSCpc-EUC-H.bcmap",
+      "kind": "static",
+      "bytes": 2024
+    },
+    {
+      "url": "/pdfjs/cmaps/KSCpc-EUC-V.bcmap",
+      "kind": "static",
+      "bytes": 166
+    },
+    {
+      "url": "/pdfjs/cmaps/Katakana.bcmap",
+      "kind": "static",
+      "bytes": 100
+    },
+    {
+      "url": "/pdfjs/cmaps/LICENSE",
+      "kind": "static",
+      "bytes": 2080
+    },
+    {
+      "url": "/pdfjs/cmaps/NWP-H.bcmap",
+      "kind": "static",
+      "bytes": 2765
+    },
+    {
+      "url": "/pdfjs/cmaps/NWP-V.bcmap",
+      "kind": "static",
+      "bytes": 252
+    },
+    {
+      "url": "/pdfjs/cmaps/RKSJ-H.bcmap",
+      "kind": "static",
+      "bytes": 534
+    },
+    {
+      "url": "/pdfjs/cmaps/RKSJ-V.bcmap",
+      "kind": "static",
+      "bytes": 170
+    },
+    {
+      "url": "/pdfjs/cmaps/Roman.bcmap",
+      "kind": "static",
+      "bytes": 96
+    },
+    {
+      "url": "/pdfjs/cmaps/UniCNS-UCS2-H.bcmap",
+      "kind": "static",
+      "bytes": 48280
+    },
+    {
+      "url": "/pdfjs/cmaps/UniCNS-UCS2-V.bcmap",
+      "kind": "static",
+      "bytes": 156
+    },
+    {
+      "url": "/pdfjs/cmaps/UniCNS-UTF16-H.bcmap",
+      "kind": "static",
+      "bytes": 50419
+    },
+    {
+      "url": "/pdfjs/cmaps/UniCNS-UTF16-V.bcmap",
+      "kind": "static",
+      "bytes": 156
+    },
+    {
+      "url": "/pdfjs/cmaps/UniCNS-UTF32-H.bcmap",
+      "kind": "static",
+      "bytes": 52679
+    },
+    {
+      "url": "/pdfjs/cmaps/UniCNS-UTF32-V.bcmap",
+      "kind": "static",
+      "bytes": 160
+    },
+    {
+      "url": "/pdfjs/cmaps/UniCNS-UTF8-H.bcmap",
+      "kind": "static",
+      "bytes": 53629
+    },
+    {
+      "url": "/pdfjs/cmaps/UniCNS-UTF8-V.bcmap",
+      "kind": "static",
+      "bytes": 157
+    },
+    {
+      "url": "/pdfjs/cmaps/UniGB-UCS2-H.bcmap",
+      "kind": "static",
+      "bytes": 43366
+    },
+    {
+      "url": "/pdfjs/cmaps/UniGB-UCS2-V.bcmap",
+      "kind": "static",
+      "bytes": 193
+    },
+    {
+      "url": "/pdfjs/cmaps/UniGB-UTF16-H.bcmap",
+      "kind": "static",
+      "bytes": 44086
+    },
+    {
+      "url": "/pdfjs/cmaps/UniGB-UTF16-V.bcmap",
+      "kind": "static",
+      "bytes": 178
+    },
+    {
+      "url": "/pdfjs/cmaps/UniGB-UTF32-H.bcmap",
+      "kind": "static",
+      "bytes": 45738
+    },
+    {
+      "url": "/pdfjs/cmaps/UniGB-UTF32-V.bcmap",
+      "kind": "static",
+      "bytes": 182
+    },
+    {
+      "url": "/pdfjs/cmaps/UniGB-UTF8-H.bcmap",
+      "kind": "static",
+      "bytes": 46837
+    },
+    {
+      "url": "/pdfjs/cmaps/UniGB-UTF8-V.bcmap",
+      "kind": "static",
+      "bytes": 181
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UCS2-H.bcmap",
+      "kind": "static",
+      "bytes": 25439
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UCS2-HW-H.bcmap",
+      "kind": "static",
+      "bytes": 119
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UCS2-HW-V.bcmap",
+      "kind": "static",
+      "bytes": 680
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UCS2-V.bcmap",
+      "kind": "static",
+      "bytes": 664
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UTF16-H.bcmap",
+      "kind": "static",
+      "bytes": 39443
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UTF16-V.bcmap",
+      "kind": "static",
+      "bytes": 643
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UTF32-H.bcmap",
+      "kind": "static",
+      "bytes": 40539
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UTF32-V.bcmap",
+      "kind": "static",
+      "bytes": 677
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UTF8-H.bcmap",
+      "kind": "static",
+      "bytes": 41695
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS-UTF8-V.bcmap",
+      "kind": "static",
+      "bytes": 678
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS2004-UTF16-H.bcmap",
+      "kind": "static",
+      "bytes": 39534
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS2004-UTF16-V.bcmap",
+      "kind": "static",
+      "bytes": 647
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS2004-UTF32-H.bcmap",
+      "kind": "static",
+      "bytes": 40630
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS2004-UTF32-V.bcmap",
+      "kind": "static",
+      "bytes": 681
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS2004-UTF8-H.bcmap",
+      "kind": "static",
+      "bytes": 41779
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJIS2004-UTF8-V.bcmap",
+      "kind": "static",
+      "bytes": 682
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJISPro-UCS2-HW-V.bcmap",
+      "kind": "static",
+      "bytes": 705
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJISPro-UCS2-V.bcmap",
+      "kind": "static",
+      "bytes": 689
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJISPro-UTF8-V.bcmap",
+      "kind": "static",
+      "bytes": 726
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJISX0213-UTF32-H.bcmap",
+      "kind": "static",
+      "bytes": 40517
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJISX0213-UTF32-V.bcmap",
+      "kind": "static",
+      "bytes": 684
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJISX02132004-UTF32-H.bcmap",
+      "kind": "static",
+      "bytes": 40608
+    },
+    {
+      "url": "/pdfjs/cmaps/UniJISX02132004-UTF32-V.bcmap",
+      "kind": "static",
+      "bytes": 688
+    },
+    {
+      "url": "/pdfjs/cmaps/UniKS-UCS2-H.bcmap",
+      "kind": "static",
+      "bytes": 25783
+    },
+    {
+      "url": "/pdfjs/cmaps/UniKS-UCS2-V.bcmap",
+      "kind": "static",
+      "bytes": 178
+    },
+    {
+      "url": "/pdfjs/cmaps/UniKS-UTF16-H.bcmap",
+      "kind": "static",
+      "bytes": 26327
+    },
+    {
+      "url": "/pdfjs/cmaps/UniKS-UTF16-V.bcmap",
+      "kind": "static",
+      "bytes": 164
+    },
+    {
+      "url": "/pdfjs/cmaps/UniKS-UTF32-H.bcmap",
+      "kind": "static",
+      "bytes": 26451
+    },
+    {
+      "url": "/pdfjs/cmaps/UniKS-UTF32-V.bcmap",
+      "kind": "static",
+      "bytes": 168
+    },
+    {
+      "url": "/pdfjs/cmaps/UniKS-UTF8-H.bcmap",
+      "kind": "static",
+      "bytes": 27790
+    },
+    {
+      "url": "/pdfjs/cmaps/UniKS-UTF8-V.bcmap",
+      "kind": "static",
+      "bytes": 169
+    },
+    {
+      "url": "/pdfjs/cmaps/V.bcmap",
+      "kind": "static",
+      "bytes": 166
+    },
+    {
+      "url": "/pdfjs/cmaps/WP-Symbol.bcmap",
+      "kind": "static",
+      "bytes": 179
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitDingbats.pfb",
+      "kind": "static",
+      "bytes": 29513
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitFixed.pfb",
+      "kind": "static",
+      "bytes": 17597
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitFixedBold.pfb",
+      "kind": "static",
+      "bytes": 18055
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitFixedBoldItalic.pfb",
+      "kind": "static",
+      "bytes": 19151
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitFixedItalic.pfb",
+      "kind": "static",
+      "bytes": 18746
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitSerif.pfb",
+      "kind": "static",
+      "bytes": 19469
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitSerifBold.pfb",
+      "kind": "static",
+      "bytes": 19395
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitSerifBoldItalic.pfb",
+      "kind": "static",
+      "bytes": 20733
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitSerifItalic.pfb",
+      "kind": "static",
+      "bytes": 21227
+    },
+    {
+      "url": "/pdfjs/standard_fonts/FoxitSymbol.pfb",
+      "kind": "static",
+      "bytes": 16729
+    },
+    {
+      "url": "/pdfjs/standard_fonts/LICENSE_FOXIT",
+      "kind": "static",
+      "bytes": 1553
+    },
+    {
+      "url": "/pdfjs/standard_fonts/LICENSE_LIBERATION",
+      "kind": "static",
+      "bytes": 4414
+    },
+    {
+      "url": "/pdfjs/standard_fonts/LiberationSans-Bold.ttf",
+      "kind": "static",
+      "bytes": 137052
+    },
+    {
+      "url": "/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf",
+      "kind": "static",
+      "bytes": 135124
+    },
+    {
+      "url": "/pdfjs/standard_fonts/LiberationSans-Italic.ttf",
+      "kind": "static",
+      "bytes": 162036
+    },
+    {
+      "url": "/pdfjs/standard_fonts/LiberationSans-Regular.ttf",
+      "kind": "static",
+      "bytes": 139512
     }
   ],
-  "resourceCount": 310,
-  "knownBytes": 9261745,
-  "estimatedBytes": 22434481
+  "resourceCount": 497,
+  "knownBytes": 12929396,
+  "estimatedBytes": 26167668
 }

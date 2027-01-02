@@ -18,6 +18,7 @@ const {
   cacheNames,
   normalizeResourceUrl,
   extractBuildResources,
+  extractChunkResources,
   completedVerification,
   staleCachesToDelete,
 } = require("../public/sw.js");
@@ -38,7 +39,7 @@ test("generates an offline route for every protocol destination", () => {
     ).length,
     protocolCount
   );
-  assert.equal(createOfflineVersion(appConfig), "2-34-0-october-2026");
+  assert.equal(createOfflineVersion(appConfig), "2-36-0-october-2026");
 });
 
 test("generated package includes all direct PDFs and Claiborne branding", async () => {
@@ -57,8 +58,10 @@ test("generated package includes all direct PDFs and Claiborne branding", async 
   const urls = new Set(manifest.resources.map((resource) => resource.url));
   assert.equal(
     manifest.resources.filter((resource) => resource.kind === "document").length,
-    catalog.length + 1
+    catalog.length + 2
   );
+  assert.ok(urls.has("/protocols/claiborne/claiborne-ems-clinical-flowcharts-2026-11.pdf"));
+  assert.ok(urls.has("/protocols/claiborne/claiborne-ems-compact-vehicle-manual.pdf"));
   assert.ok(catalog.every((protocol) => urls.has(protocol.pdfPath)));
   assert.ok(
     urls.has(
@@ -128,4 +131,8 @@ test("offline status persistence round trips valid state", () => {
   };
   assert.deepEqual(parseOfflineState(serializeOfflineState(state)), state);
   assert.equal(parseOfflineState("not-json").status, "not-downloaded");
+});
+
+test("discovers same-origin lazy PDF.js chunks without following arbitrary external URLs", () => {
+  assert.deepEqual(extractChunkResources('Promise.all(["static/chunks/17f8-rsucbl1g.js","/_next/static/chunks/second.js","https://example.invalid/static/chunks/evil.js"]).map(load)'), ['/_next/static/chunks/17f8-rsucbl1g.js','/_next/static/chunks/second.js']);
 });

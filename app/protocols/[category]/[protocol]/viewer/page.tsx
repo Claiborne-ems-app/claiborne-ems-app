@@ -1,7 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import PdfViewer from "../../../../../components/protocols/PdfViewer";
 import BottomNav from "../../../../../components/navigation/BottomNav";
-import AppHeader from "../../../../../components/navigation/AppHeader";
 import RecentlyViewedTracker from "../../../../../components/recently-viewed/RecentlyViewedTracker";
 import { protocolCategories } from "../../../../../data/protocols";
 import { getStructuredProtocol, hasReviewedNativeContent } from "../../../../../data/structured-protocols";
@@ -39,9 +38,7 @@ export default async function ProtocolViewerPage({
 
   return (
     <main className="min-h-screen bg-slate-950 pb-[calc(6rem+env(safe-area-inset-bottom))] text-white">
-      <div className="w-full max-w-7xl mx-auto px-2 lg:px-6 py-4">
-        <AppHeader />
-
+      <div className="w-full max-w-7xl mx-auto px-1 sm:px-4 pt-2">
         <RecentlyViewedTracker
           categoryId={category.id}
           protocolId={protocol.id}
@@ -53,6 +50,7 @@ export default async function ProtocolViewerPage({
           pdfUrl={protocol.pdfPath}
           protocolTitle={protocol.title}
           protocolCode={protocol.code}
+          protocolId={protocol.id}
           categoryTitle={category.title}
           pages={protocol.pages}
           nativeContentAvailable={hasReviewedNativeContent(

@@ -32,7 +32,7 @@ test('every reconciled PDF is current with the canonical native clinical content
 
 test('native viewer, both catalogs and offline package use the identical controlled files', () => {
   assert.equal(resources.appVersion, appConfig.appVersion);
-  assert.equal(manifest.appVersion, appConfig.appVersion);
+  assert.equal(manifest.appVersion, appConfig.clinicalSourceAppVersion);
   assert.equal(resources.version, offline.version);
   for (const { protocol } of originals) {
     const row = catalog.find(item => item.id.toLowerCase() === protocol.id);
