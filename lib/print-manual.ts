@@ -1,4 +1,5 @@
-export const printManualPath = "/protocols/claiborne/claiborne-ems-compact-vehicle-manual.pdf";
+export const compactManualPath = "/protocols/claiborne/claiborne-ems-compact-vehicle-manual.pdf";
+export const printManualPath = "/protocols/claiborne/claiborne-ems-clinical-flowcharts-2026-11.pdf";
 
 import { manualIndex } from "../data/print-manual-index.ts";
 
