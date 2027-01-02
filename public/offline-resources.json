@@ -1,6 +1,6 @@
 {
-  "version": "2-35-0-october-2026",
-  "appVersion": "2.35.0",
+  "version": "2-36-0-october-2026",
+  "appVersion": "2.36.0",
   "protocolVersion": "October 2026",
   "resources": [
     {
@@ -1469,6 +1469,11 @@
       "bytes": 57591
     },
     {
+      "url": "/protocols/claiborne/claiborne-ems-clinical-flowcharts-2026-11.pdf",
+      "kind": "document",
+      "bytes": 1701089
+    },
+    {
       "url": "/protocols/claiborne/claiborne-ems-compact-vehicle-manual.pdf",
       "kind": "document",
       "bytes": 1109763
@@ -2484,7 +2489,7 @@
       "bytes": 139512
     }
   ],
-  "resourceCount": 496,
-  "knownBytes": 11209798,
-  "estimatedBytes": 24448070
+  "resourceCount": 497,
+  "knownBytes": 12910887,
+  "estimatedBytes": 26149159
 }
