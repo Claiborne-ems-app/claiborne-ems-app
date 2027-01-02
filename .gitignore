@@ -19,3 +19,6 @@ scripts/__pycache__/
 # PDF.js support assets copied during the manifest build.
 public/pdfjs/cmaps/
 public/pdfjs/standard_fonts/
+
+# Reconstructed from the verified source during each build.
+public/protocols/claiborne/claiborne-ems-clinical-flowcharts-2026-11.pdf
